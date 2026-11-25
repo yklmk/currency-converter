@@ -3,18 +3,18 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@9.15.9",
+  "packageManager": "pnpm@11.29.0",
   "engines": {
     "node": "24.x"
   },
   "scripts": {
-    "dev": "pnpm flags && next dev",
-    "build": "pnpm flags && next build",
+    "dev": "node --run flags && next dev",
+    "build": "node --run flags && next build",
     "start": "next start",
     "flags": "node scripts/generate-flags.ts",
     "lint": "next lint",
     "lint:fix": "next lint --fix",
-    "preview": "pnpm build && next start",
+    "preview": "node --run build && next start",
     "typecheck": "tsc --noEmit",
     "format:write": "prettier --write \"**/*.{ts,tsx,mdx}\" --cache",
     "format:check": "prettier --check \"**/*.{ts,tsx,mdx}\" --cache"
@@ -34,7 +34,6 @@
     "react": "19.0.0",
     "react-dom": "19.0.0",
     "shadow-plugin": "^2.1.1",
-    "sharp": "^0.33.5",
     "skullet": "^0.0.3",
     "swr": "^2.5.1",
     "tailwind-merge": "^3.7.0",
