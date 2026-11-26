@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "shadow-plugin";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-steel-25: oklch(99.25% 0 0);
+  --color-steel-50: oklch(98.45% 0.0015 247.858);
+  --color-steel-100: oklch(96.75% 0.003904 252.467);
+  --color-steel-200: oklch(92.45% 0.008281 262.614);
+  --color-steel-300: oklch(87% 0.013605 259.864);
+  --color-steel-400: oklch(70.45% 0.026794 264.656);
+  --color-steel-500: oklch(55.3% 0.030271 264.666);
+  --color-steel-600: oklch(44.4% 0.029252 265.252);
+  --color-steel-700: oklch(37.1% 0.027885 263.677);
+  --color-steel-800: oklch(27.65% 0.023234 263.276);
+  --color-steel-900: oklch(20.9% 0.023839 268.237);
+  --color-steel-950: oklch(13.5% 0.023349 266.907);
+
+  --color-zinc-750: oklch(33% 0.006 286);
+  --color-zinc-850: oklch(23.5% 0.006 286);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-destructive: var(--destructive);
+  --color-error: var(--error);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --background: var(--color-steel-25);
+  --foreground: var(--color-steel-950);
+
+  --popover: var(--color-steel-25);
+  --popover-foreground: var(--color-steel-950);
+
+  --primary: var(--color-steel-900);
+  --primary-foreground: var(--color-steel-50);
+
+  --secondary: var(--color-steel-100);
+  --secondary-foreground: var(--color-steel-900);
+
+  --muted: var(--color-steel-100);
+  --muted-foreground: var(--color-steel-600);
+
+  --accent: var(--color-steel-100);
+  --destructive: var(--color-red-600);
+  --error: var(--color-red-600);
+
+  --border: var(--color-steel-200);
+  --input: var(--color-steel-200);
+  --ring: var(--color-steel-400);
+
+  --radius: 0.625rem;
+  --skullet-highlight: var(--background);
+
+  /* A gentler ease-out keeps more of short fades visible when Safari's
+     first painted frame arrives after the transition has already started. */
+  --ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-vaul: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --duration-enter: 200ms;
+  --duration-exit: 120ms;
+}
+
+.dark {
+  --background: var(--color-zinc-850);
+  --foreground: var(--color-zinc-50);
+
+  --popover: var(--color-zinc-850);
+  --popover-foreground: var(--color-zinc-50);
+
+  --primary: var(--color-zinc-50);
+  --primary-foreground: var(--color-zinc-900);
+
+  --secondary: var(--color-zinc-800);
+  --secondary-foreground: var(--color-zinc-50);
+
+  --muted: var(--color-zinc-900);
+  --muted-foreground: var(--color-zinc-400);
+
+  --accent: var(--color-zinc-800);
+  --destructive: var(--color-red-400);
+  --error: var(--color-red-400);
+
+  --border: var(--color-zinc-750);
+  --input: var(--color-zinc-750);
+  --ring: var(--color-zinc-300);
+
+  --skullet-highlight: var(--border);
+}
+
+:root,
+.dark {
+  --skullet-base: color-mix(in oklab, var(--border) 70%, var(--background));
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* skullet draws a skeleton's bars in a layer over the content it measures.
+     The currency rows raise their surface with z-index, which would cover the
+     bars, so the measured content gets its own stacking context. */
+  [skullet-ghost] {
+    isolation: isolate;
+  }
+}
+
+/* The skeleton's bar for an amount: about as wide as "1.00", not the whole
+   input. Outside @layer, so it wins over the input's size-auto utility. */
+[skullet-ghost] input {
+  width: 4ch;
+  border-radius: var(--radius-sm);
+}
