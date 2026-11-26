@@ -1,5 +1,3 @@
-import "@/styles/globals.css"
-
 import { ReactNode } from "react"
 import { Metadata, Viewport } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
@@ -13,6 +11,8 @@ import { cn } from "@/lib/utils"
 import { ServiceWorkerUpdater } from "@/components/service-worker-updater"
 import { SWRProvider } from "@/components/swr-provider"
 import { TailwindIndicator } from "@/components/tailwind-indicator"
+
+import "./globals.css"
 
 export const metadata: Metadata = {
   title: {
