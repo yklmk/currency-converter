@@ -38,7 +38,7 @@ function DrawerOverlay({
       data-slot="drawer-overlay"
       className={cn(
         // Vaul's own stylesheet animates the overlay.
-        "fixed inset-0 z-50 bg-black/10 will-change-[opacity] supports-backdrop-filter:backdrop-blur-xs",
+        "fixed inset-0 z-50 bg-black/(--drawer-scrim-opacity) will-change-[opacity] supports-backdrop-filter:backdrop-blur-xs",
         className
       )}
       {...props}
@@ -49,11 +49,14 @@ function DrawerOverlay({
 function DrawerContent({
   className,
   children,
+  overlayClassName,
   ...props
-}: React.ComponentProps<typeof DrawerPrimitive.Content>) {
+}: React.ComponentProps<typeof DrawerPrimitive.Content> & {
+  overlayClassName?: string
+}) {
   return (
     <DrawerPortal data-slot="drawer-portal">
-      <DrawerOverlay />
+      <DrawerOverlay className={overlayClassName} />
       <DrawerPrimitive.Content
         data-slot="drawer-content"
         className={cn(

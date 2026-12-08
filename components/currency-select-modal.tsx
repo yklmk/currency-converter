@@ -99,6 +99,7 @@ export default function CurrencySelectModal({
       <DrawerContent
         className="motion-reduce:animate-none! motion-reduce:transition-none!"
         onCloseAutoFocus={handleCloseAutoFocus}
+        overlayClassName="currency-drawer-overlay"
       >
         <DrawerHeader>
           <DrawerTitle>{TITLE}</DrawerTitle>

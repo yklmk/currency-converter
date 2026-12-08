@@ -87,9 +87,27 @@
      first painted frame arrives after the transition has already started. */
   --ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --ease-vaul: cubic-bezier(0.32, 0.72, 0, 1);
+  --drawer-scrim-opacity: 10%;
 
   --duration-enter: 200ms;
   --duration-exit: 120ms;
+}
+
+@supports (-webkit-touch-callout: none) {
+  /* Let the page background meet Safari's status bar before the scrim fades in. */
+  .currency-drawer-overlay {
+    --scrim: color-mix(
+      in srgb,
+      var(--color-black) var(--drawer-scrim-opacity),
+      transparent
+    );
+    background-color: transparent;
+    background-image: linear-gradient(
+      to bottom,
+      transparent,
+      var(--scrim) 56px
+    );
+  }
 }
 
 .dark {
