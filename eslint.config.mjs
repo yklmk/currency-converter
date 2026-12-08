@@ -22,7 +22,7 @@ const config = [
     },
     settings: {
       tailwindcss: {
-        cssConfigPath: join(rootDir, "styles/globals.css"),
+        cssConfigPath: join(rootDir, "app/globals.css"),
       },
       next: {
         rootDir: ["./"],
